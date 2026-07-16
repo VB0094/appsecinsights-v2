@@ -1,18 +1,22 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-function DashboardPage() {
-    return <h1>Dashboard</h1>;
-}
-
-function NotFoundPage() {
-    return <h1>404 - Page Not Found</h1>;
-}
+import MainLayout from "../layouts/MainLayout";
+import DashboardPage from "../pages/DashboardPage";
+import NotFoundPage from "../pages/NotFoundPage";
 
 export default function AppRouter() {
     return (
         <BrowserRouter>
             <Routes>
-                <Route path="/" element={<DashboardPage />} />
+                <Route
+                    path="/"
+                    element={
+                        <MainLayout>
+                            <DashboardPage />
+                        </MainLayout>
+                    }
+                />
+
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
         </BrowserRouter>
